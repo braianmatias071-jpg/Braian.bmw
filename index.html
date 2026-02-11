@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tienda White Label Pro</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-wrap">
+        <img id="brandLogo" class="brand-logo" src="" alt="Logo" />
+        <div>
+          <h1 id="brandName">Mi Tienda White Label</h1>
+          <p id="brandTagline">Comercio profesional y editable desde dashboard.</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="openDashboardBtn" class="btn">Dashboard</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="storefront card">
+        <h2>Tienda</h2>
+        <div id="bannerContainer" class="banner-container"></div>
+
+        <div class="meta-grid">
+          <article class="meta card-soft">
+            <h3>Cotización USD</h3>
+            <p><strong>1 USD = $<span id="usdRate">0</span> ARS</strong></p>
+            <small>Editable desde dashboard.</small>
+          </article>
+
+          <article class="meta card-soft">
+            <h3>Billeteras habilitadas</h3>
+            <ul id="walletList"></ul>
+          </article>
+        </div>
+
+        <h3>Productos</h3>
+        <div id="productGrid" class="product-grid"></div>
+      </section>
+
+      <section class="chat card">
+        <h2>Chat Cliente + IA</h2>
+        <div id="chatMessages" class="chat-messages"></div>
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" type="text" placeholder="Escribí tu consulta..." required />
+          <button type="submit" class="btn">Enviar</button>
+        </form>
+      </section>
+    </main>
+
+    <section id="dashboardPanel" class="dashboard-panel hidden">
+      <div class="dashboard card">
+        <div class="dashboard-header">
+          <h2>Dashboard Profesional</h2>
+          <button id="closeDashboardBtn" class="btn danger">Cerrar</button>
+        </div>
+
+        <div class="tabs">
+          <button data-tab="branding" class="tab active">Marca Blanca</button>
+          <button data-tab="banners" class="tab">Banners</button>
+          <button data-tab="products" class="tab">Productos</button>
+          <button data-tab="commerce" class="tab">Comercio</button>
+          <button data-tab="assistant" class="tab">Asistente IA</button>
+        </div>
+
+        <div class="tab-content">
+          <div id="tab-branding" class="tab-pane active">
+            <h3>Marca blanca</h3>
+            <label>Nombre de marca <input id="brandNameInput" type="text" /></label>
+            <label>Eslogan <input id="brandTaglineInput" type="text" /></label>
+            <label>URL logo <input id="brandLogoInput" type="url" placeholder="https://..." /></label>
+            <button id="saveBrandingBtn" class="btn">Guardar marca</button>
+          </div>
+
+          <div id="tab-banners" class="tab-pane">
+            <h3>Gestión de banners</h3>
+            <label>Título <input id="bannerTitleInput" type="text" /></label>
+            <label>URL imagen <input id="bannerImageInput" type="url" /></label>
+            <button id="addBannerBtn" class="btn">Agregar banner</button>
+            <ul id="bannerAdminList" class="admin-list"></ul>
+          </div>
+
+          <div id="tab-products" class="tab-pane">
+            <h3>Gestión de productos</h3>
+            <label>Nombre <input id="productNameInput" type="text" /></label>
+            <label>Precio ARS <input id="productPriceInput" type="number" min="1" /></label>
+            <label>URL imagen <input id="productImageInput" type="url" /></label>
+            <button id="addProductBtn" class="btn">Agregar producto</button>
+            <ul id="productAdminList" class="admin-list"></ul>
+          </div>
+
+          <div id="tab-commerce" class="tab-pane">
+            <h3>Configuración comercial</h3>
+            <label>Cotización USD a ARS <input id="usdInput" type="number" min="1" /></label>
+            <fieldset>
+              <legend>Billeteras (Binance, Lemon, Fiwind, etc.)</legend>
+              <label><input type="checkbox" value="Binance" class="wallet-toggle" /> Binance</label>
+              <label><input type="checkbox" value="Lemon" class="wallet-toggle" /> Lemon</label>
+              <label><input type="checkbox" value="Fiwind" class="wallet-toggle" /> Fiwind</label>
+              <label><input type="checkbox" value="Mercado Pago" class="wallet-toggle" /> Mercado Pago</label>
+            </fieldset>
+            <button id="saveCommerceBtn" class="btn">Guardar comercio</button>
+          </div>
+
+          <div id="tab-assistant" class="tab-pane">
+            <h3>Asistente IA</h3>
+            <p>
+              El asistente atiende consultas de clientes en el chat. Si configurás una API externa, podés conectarla
+              desde el archivo <code>app.js</code>.
+            </p>
+            <ul>
+              <li>Responde preguntas de productos y pagos.</li>
+              <li>Convierte montos de ARS a USD según cotización.</li>
+              <li>Escala a agente humano si se escribe “reclamo”.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script src="app.js"></script>
+  </body>
+</html>
